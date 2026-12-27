@@ -1,50 +1,42 @@
-# Copyright (C) 2016 BlurOS
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# Copyright (C) 2016 The CyanogenMod Project
+#           (C) 2017-2026 The LineageOS Project
 #
-#      http://www.apache.org/licenses/LICENSE-2.0
+# SPDX-License-Identifier: Apache-2.0
 #
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Pantech VEGA Iron (EF52) on the mainline kernel: board configuration.
+#
 
--include device/pantech/msm8960-common/BoardConfigCommon.mk
+DEVICE_PATH := device/pantech/ef52
 
+include device/pantech/msm8960-common/BoardConfigCommon.mk
 
-# ReleaseTools
-TARGET_RELEASETOOLS_EXTENSIONS := device/pantech/ef52/releasetools
-
-# inherit from the proprietary version
--include vendor/pantech/ef52/BoardConfigVendor.mk
-
-TARGET_KERNEL_SOURCE := kernel/pantech/msm8960
-TARGET_KERNEL_CONFIG := LineageOS_ef52_defconfig
-
-BOARD_BOOTIMAGE_PARTITION_SIZE := 20971520 #20MB
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 20971520 #20MB
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1782579200 #1.7GB
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 27577531392 #25.7GB
-BOARD_CACHEIMAGE_PARTITION_SIZE := 419430400 # 400M
-BOARD_FLASH_BLOCK_SIZE := 131072
-
-TARGET_OTA_ASSERT_DEVICE := ef52l,ef52s,ef52k,ef52
-
-# LightHAL
-TARGET_PROVIDES_LIBLIGHT := true
+# Display
+TARGET_SCREEN_DENSITY := 300
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_ef52
 TARGET_RECOVERY_DEVICE_MODULES := libinit_ef52
 
-# Bluetooth
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/pantech/ef52/bluetooth
+# Kernel: one DTB for the S, K and L
+BOARD_KERNEL_APPEND_DTBS := qcom/qcom-apq8064-pantech-ef52.dtb
+TARGET_KERNEL_CONFIG := \
+    qcom_defconfig \
+    pantech-apq8064.config \
+    ef52.config
 
-#Sensor
-EF52_USE_KITKAT_SENSORS := yes
+# OTA
+TARGET_OTA_ASSERT_DEVICE := ef52l,ef52s,ef52k,ef52
+
+# Partitions. The first 512 KiB of the boot partition are lk2nd: the image
+# goes behind it.
+BOARD_BOOTIMAGE_PARTITION_SIZE := 20447232
+BOARD_CACHEIMAGE_PARTITION_SIZE := 419430400
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 20971520
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1782579200
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 27577531392
 
 # Properties
-TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+
+-include vendor/pantech/ef52/BoardConfigVendor.mk
