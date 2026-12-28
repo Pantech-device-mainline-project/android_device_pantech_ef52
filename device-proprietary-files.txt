@@ -1,7 +1,6 @@
 # The blobs of the vendor tree of sky-vega-dev-team (lineage-15.1)
 
 # Camera
-vendor/lib/hw/camera.msm8960.so
 vendor/lib/libmmcamera_faceproc.so
 vendor/lib/libmmcamera_frameproc.so
 vendor/lib/libmmcamera_hdr_lib.so
