@@ -1,0 +1,55 @@
+# The blobs of the vendor tree of sky-vega-dev-team (lineage-15.1)
+
+# Camera
+vendor/lib/hw/camera.msm8960.so
+vendor/lib/libmmcamera_faceproc.so
+vendor/lib/libmmcamera_frameproc.so
+vendor/lib/libmmcamera_hdr_lib.so
+vendor/lib/libmmcamera_image_stab.so
+vendor/lib/libmmcamera_imx091.so
+vendor/lib/libmmcamera_interface.so
+vendor/lib/libmmcamera_interface2.so
+vendor/lib/libmmcamera_plugin.so
+vendor/lib/libmmcamera_statsproc31.so
+vendor/lib/libmmcamera_wavelet_lib.so
+vendor/lib/libmmjpeg.so
+vendor/lib/liboemcamera.so
+
+# Graphics
+vendor/etc/firmware/leia_pfp_470.fw
+vendor/etc/firmware/leia_pm4_470.fw
+
+# Media
+vendor/etc/firmware/vidc.b02
+vendor/etc/firmware/vidc.b03
+vendor/etc/firmware/vidc_1080p.fw
+vendor/etc/firmware_ef52k/vidc.b00
+vendor/etc/firmware_ef52k/vidc.b01
+vendor/etc/firmware_ef52k/vidc.mdt
+vendor/etc/firmware_ef52k/vidcfw.elf
+vendor/etc/firmware_ef52l/vidc.b00
+vendor/etc/firmware_ef52l/vidc.b01
+vendor/etc/firmware_ef52l/vidc.mdt
+vendor/etc/firmware_ef52l/vidcfw.elf
+vendor/etc/firmware_ef52s/vidc.b00
+vendor/etc/firmware_ef52s/vidc.b01
+vendor/etc/firmware_ef52s/vidc.mdt
+vendor/etc/firmware_ef52s/vidcfw.elf
+
+# NFC
+vendor/etc/firmware/libpn544_fw.so
+
+# Sensors
+vendor/bin/sensors.qcom
+vendor/lib/hw/sensors.msm8960.so
+vendor/lib/hw/sensors_native_hal.so
+vendor/lib/hw/sensors_qcom.so
+vendor/lib/libsensor1.so
+vendor/lib/libsensor_reg.so
+
+# Touch
+vendor/etc/firmware/cyttsp_8064_mtp.hex
+vendor/etc/firmware/cyttsp_8960_cdp.hex
+
+# Misc
+# Not installed, lights/ is in its place: vendor/lib/hw/lights.msm8960.so
