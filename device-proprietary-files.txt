@@ -1,5 +1,13 @@
 # The blobs of the vendor tree of sky-vega-dev-team (lineage-15.1)
 
+# Audio
+# Calibration of calls, made from libaudcal.so and the kernel sources of the
+# IM-A870S for the q6voice driver
+vendor/firmware/acdb/voice_53_76.bin
+vendor/firmware/acdb/voice_55_54.bin
+vendor/firmware/acdb/voice_55_74.bin
+vendor/firmware/acdb/voice_75_74.bin
+
 # Camera
 vendor/lib/libmmcamera_faceproc.so
 vendor/lib/libmmcamera_frameproc.so
